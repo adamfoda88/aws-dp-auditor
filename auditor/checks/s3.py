@@ -153,7 +153,10 @@ class PolicyRequireTls(S3Check):
                 for key, value in values.items():
                     if key.lower() == "aws:securetransport" and str(value).lower() == "false":
                         protected.append(statement.get("Sid", "DenyInsecureTransport"))
-        return bool(protected), {"observed": "HTTPS-only deny found" if protected else "no aws:SecureTransport deny", "statements": protected}
+        return bool(protected), {
+            "observed": "HTTPS-only deny found" if protected else "no aws:SecureTransport deny",
+            "statements": protected,
+        }
 
 
 S3_CHECKS = [

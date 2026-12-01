@@ -12,10 +12,6 @@ import json
 import logging
 import re
 from typing import Literal
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 from fastapi import (
     APIRouter,
@@ -30,6 +26,10 @@ from fastapi import (
 )
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from auditor import service
 from auditor.checks import ALL_CHECKS
@@ -121,7 +121,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def require_key(request: Request, x_api_key: str | None = Header(default=None)) -> None:
         expected = request.app.state.settings.api_key
         if not expected and not request.app.state.settings.allow_unauthenticated:
-            raise HTTPException(status_code=503, detail="API authentication is not configured; set AUDITOR_API_KEY")
+            raise HTTPException(
+                status_code=503, detail="API authentication is not configured; set AUDITOR_API_KEY"
+            )
         if expected and not (x_api_key and hmac.compare_digest(x_api_key, expected)):
             raise HTTPException(status_code=401, detail="missing or invalid X-API-Key header")
 
@@ -160,8 +162,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         known = {c.id for c in ALL_CHECKS}
         unknown = sorted(set(mapping) - known)
         missing = sorted(known - set(mapping))
-        empty = sorted(k for k, frameworks in mapping.items() if not frameworks or any(not refs for refs in frameworks.values()))
-        return {"valid_structure": not unknown and not empty, "total_checks": len(known), "mapped_checks": len(set(mapping) & known), "missing_checks": missing, "unknown_check_ids": unknown, "empty_control_lists": empty, "legal_accuracy_verified": False, "note": "References require manual review against current official framework publications."}
+        empty = sorted(
+            k
+            for k, frameworks in mapping.items()
+            if not frameworks or any(not refs for refs in frameworks.values())
+        )
+        return {
+            "valid_structure": not unknown and not empty,
+            "total_checks": len(known),
+            "mapped_checks": len(set(mapping) & known),
+            "missing_checks": missing,
+            "unknown_check_ids": unknown,
+            "empty_control_lists": empty,
+            "legal_accuracy_verified": False,
+            "note": "References require manual review against current official framework publications.",
+        }
 
     # ---- scans
     @api.post("/scans", status_code=202, tags=["scans"])
@@ -294,22 +309,64 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         doc = SimpleDocTemplate(output, pagesize=A4, title=f"AWS Security Audit {scan_id}")
         styles = getSampleStyleSheet()
         story = [Paragraph("AWS Data Protection Security Audit", styles["Title"]), Spacer(1, 10)]
-        story.append(Paragraph(f"Scan #{scan_id} | Account: {data['account']} | Scanned: {data['scanned_at']}", styles["Normal"]))
+        story.append(
+            Paragraph(
+                f"Scan #{scan_id} | Account: {data['account']} | Scanned: {data['scanned_at']}",
+                styles["Normal"],
+            )
+        )
         story.append(Spacer(1, 12))
         fails = sum(1 for f in data["findings"] if f["status"] == "FAIL")
         passes = sum(1 for f in data["findings"] if f["status"] == "PASS")
-        story.append(Paragraph(f"Checks with results: {len(data['findings'])} | PASS: {passes} | FAIL: {fails} | Errors: {len(data['errors'])}", styles["Heading2"]))
+        story.append(
+            Paragraph(
+                f"Checks with results: {len(data['findings'])} | "
+                f"PASS: {passes} | FAIL: {fails} | "
+                f"Errors: {len(data['errors'])}",
+            )
+        )
         rows = [["Check", "Service", "Status", "Severity", "Resource"]]
-        rows.extend([[f["check"], f["service"], f["status"], f["severity"], str(f["resource"])[:55]] for f in data["findings"]])
+        rows.extend(
+            [
+                [f["check"], f["service"], f["status"], f["severity"], str(f["resource"])[:55]]
+                for f in data["findings"]
+            ]
+        )
         table = Table(rows, repeatRows=1, colWidths=[105, 55, 48, 55, 180])
-        table.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.HexColor("#0b3d75")), ("TEXTCOLOR", (0,0), (-1,0), colors.white), ("GRID", (0,0), (-1,-1), .25, colors.grey), ("FONTSIZE", (0,0), (-1,-1), 7), ("VALIGN", (0,0), (-1,-1), "TOP"), ("ROWBACKGROUNDS", (0,1), (-1,-1), [colors.white, colors.HexColor("#f2f5f8")])]))
-        story.extend([table, Spacer(1, 12), Paragraph("Compliance mappings are reference suggestions and are NOT legal certification. A qualified reviewer must verify every control against the current official framework text.", styles["Italic"])])
+        table.setStyle(
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0b3d75")),
+                    ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                    ("GRID", (0, 0), (-1, -1), 0.25, colors.grey),
+                    ("FONTSIZE", (0, 0), (-1, -1), 7),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f5f8")]),
+                ]
+            )
+        )
+        story.extend(
+            [
+                table,
+                Spacer(1, 12),
+                Paragraph(
+                    "NOT legal certification. A qualified reviewer must "
+                    "verify every control against the current official "
+                    "framework text.",
+                    styles["Italic"],
+                ),
+            ]
+        )
         if data["errors"]:
             story.extend([Spacer(1, 10), Paragraph("Check execution errors", styles["Heading2"])])
             for err in data["errors"]:
                 story.append(Paragraph(f"{err['check']}: {err['error']}", styles["Normal"]))
         doc.build(story)
-        return Response(output.getvalue(), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="aws-audit-{scan_id}.pdf"'})
+        return Response(
+            output.getvalue(),
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="aws-audit-{scan_id}.pdf"'},
+        )
 
     @api.get("/scans/{scan_id}/compliance", tags=["compliance"])
     def frameworks(scan_id: int, store: Store = Depends(get_store)):

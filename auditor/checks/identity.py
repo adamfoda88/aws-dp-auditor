@@ -14,7 +14,10 @@ class RootMfaEnabled(BaseCheck):
         yield (
             "AWS account root user",
             enabled,
-            {"observed": "MFA enabled" if enabled else "root MFA is not enabled", "account_mfa_enabled": enabled},
+            {
+                "observed": "MFA enabled" if enabled else "root MFA is not enabled",
+                "account_mfa_enabled": enabled,
+            },
         )
 
 

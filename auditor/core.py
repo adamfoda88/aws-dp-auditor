@@ -73,7 +73,9 @@ def load_mapping(path: str) -> dict:
     return data
 
 
-def run_checks(session, checks: list[BaseCheck], mapping: dict, account: str = "unknown", region: str | None = None) -> dict:
+def run_checks(
+    session, checks: list[BaseCheck], mapping: dict, account: str = "unknown", region: str | None = None
+) -> dict:
     """Run every check and return ``{account, scanned_at, tool_version, findings, errors}``."""
     findings: list[dict] = []
     errors: list[dict] = []
@@ -107,7 +109,13 @@ def run_checks(session, checks: list[BaseCheck], mapping: dict, account: str = "
             log.debug("%s: %d result(s)", chk.id, count)
         except Exception as exc:  # one broken check must never stop the audit
             log.warning("%s failed: %s: %s", chk.id, type(exc).__name__, exc)
-            errors.append({"check": chk.id, "error": f"{type(exc).__name__}: {exc}", **({"region": region} if region else {})})
+            errors.append(
+                {
+                    "check": chk.id,
+                    "error": f"{type(exc).__name__}: {exc}",
+                    **({"region": region} if region else {}),
+                }
+            )
     return {
         "account": account,
         "scanned_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),

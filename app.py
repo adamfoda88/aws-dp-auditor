@@ -75,7 +75,14 @@ if use_api:
         if st.button("Start scan"):
             try:
                 started = api(
-                    "POST", "/scans", json={"demo": demo, "region": region, "regions": (regions or [region]) if not demo else None, "profile": profile or None}
+                    "POST",
+                    "/scans",
+                    json={
+                        "demo": demo,
+                        "region": region,
+                        "regions": (regions or [region]) if not demo else None,
+                        "profile": profile or None,
+                    },
                 )
                 with st.spinner("Scan running..."):
                     for _ in range(300):
@@ -111,10 +118,13 @@ if use_api and scan_id is not None:
     try:
         report = requests.get(
             f"{API_URL}/api/v1/scans/{scan_id}/report.pdf",
-            headers={"X-API-Key": API_KEY} if API_KEY else {}, timeout=60,
+            headers={"X-API-Key": API_KEY} if API_KEY else {},
+            timeout=60,
         )
         if report.ok:
-            st.sidebar.download_button("Download PDF audit report", report.content, f"aws-audit-{scan_id}.pdf", "application/pdf")
+            st.sidebar.download_button(
+                "Download PDF audit report", report.content, f"aws-audit-{scan_id}.pdf", "application/pdf"
+            )
         else:
             st.sidebar.warning(f"PDF report unavailable: HTTP {report.status_code}")
     except requests.RequestException as exc:
@@ -222,10 +232,17 @@ with tabs[2]:
             width="stretch",
             hide_index=True,
         )
-        st.caption("Control references are suggestions, not certification. Verify every control against current official framework publications.")
+        st.caption(
+            "This mapping is not a legal certification. "
+            "Verify every control against current official framework publications."
+        )
     if use_api:
         validation = api("GET", "/mapping-validation")
-        st.caption(f"Mapping coverage: {validation['mapped_checks']}/{validation['total_checks']} checks. Legal accuracy verified: NO.")
+        st.caption(
+            f"Mapping coverage: {validation['mapped_checks']}/"
+            f"{validation['total_checks']} checks. "
+            "Legal accuracy verified: NO."
+        )
         st.download_button("Download matrix (CSV)", mat.to_csv(index=False), f"{fw}_matrix.csv")
 
 # ------------------------------------------------------------------------------------ risk register

@@ -175,7 +175,10 @@ class Store:
     def import_result(self, result: dict, mode: str = "import", registry: dict | None = None) -> int:
         """Create a scan from a findings-file dictionary and store it."""
         scan_id = self.create_scan(
-            mode, result.get("account", "unknown"), result.get("scanned_at") or now_iso(), result.get("tool_version", "")
+            mode,
+            result.get("account", "unknown"),
+            result.get("scanned_at") or now_iso(),
+            result.get("tool_version", ""),
         )
         try:
             self.save_result(scan_id, result, registry)
@@ -269,7 +272,8 @@ class Store:
             errors = [
                 {"check": r["check_id"], "error": r["message"], "region": r["region"]}
                 for r in db.execute(
-                    "SELECT check_id, message, region FROM scan_error WHERE scan_id=? ORDER BY error_id", (scan_id,)
+                    "SELECT check_id, message, region FROM scan_error WHERE scan_id=? ORDER BY error_id",
+                    (scan_id,),
                 )
             ]
         return {

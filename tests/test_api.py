@@ -13,7 +13,13 @@ from auditor.settings import Settings
 def client(tmp_path):
     return TestClient(
         create_app(
-            Settings(db_path=str(tmp_path / "api.db"), api_key=None, allow_unauthenticated=True, mapping_path=MAPPING, cors_origins=[])
+            Settings(
+                db_path=str(tmp_path / "api.db"),
+                api_key=None,
+                allow_unauthenticated=True,
+                mapping_path=MAPPING,
+                cors_origins=[],
+            )
         )
     )
 
@@ -150,7 +156,19 @@ def test_mapping_validation_endpoint(client):
 def test_pdf_report_from_imported_scan(client):
     payload = {
         "account": "123456789012",
-        "findings": [{"id": "S3_TEST:bucket", "service": "S3", "resource": "bucket", "check": "S3_TEST", "severity": "HIGH", "status": "FAIL", "frameworks": {}, "remediation": "Enable encryption", "evidence": {}}],
+        "findings": [
+            {
+                "id": "S3_TEST:bucket",
+                "service": "S3",
+                "resource": "bucket",
+                "check": "S3_TEST",
+                "severity": "HIGH",
+                "status": "FAIL",
+                "frameworks": {},
+                "remediation": "Enable encryption",
+                "evidence": {},
+            }
+        ],
         "errors": [{"check": "S3_TEST", "error": "AccessDenied", "region": "us-east-1"}],
     }
     scan_id = client.post("/api/v1/scans/import", json=payload).json()["scan_id"]
@@ -163,5 +181,9 @@ def test_pdf_report_from_imported_scan(client):
 
 
 def test_api_fails_closed_when_key_not_configured(tmp_path):
-    secure = TestClient(create_app(Settings(db_path=str(tmp_path / "closed.db"), api_key=None, mapping_path=MAPPING, cors_origins=[])))
+    secure = TestClient(
+        create_app(
+            Settings(db_path=str(tmp_path / "closed.db"), api_key=None, mapping_path=MAPPING, cors_origins=[])
+        )
+    )
     assert secure.get("/api/v1/scans").status_code == 503
