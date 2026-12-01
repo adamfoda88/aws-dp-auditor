@@ -1,0 +1,9 @@
+boto3
+pyyaml
+fastapi
+uvicorn
+requests
+pandas
+streamlit>=1.38
+moto[ec2,s3,kms,rds,dynamodb,elbv2,acm,secretsmanager,ssm]>=5
+reportlab>=4.0

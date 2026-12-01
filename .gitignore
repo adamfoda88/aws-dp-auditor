@@ -1,0 +1,33 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.spec
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.aws/
+*credentials*
+*secret*
+
+# Databases and local scan results
+*.db
+*.sqlite
+*.sqlite3
+findings.json
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

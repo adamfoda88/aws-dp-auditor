@@ -1,0 +1,87 @@
+# check id -> framework -> controls.
+#
+# IMPORTANT: these references are a STARTING POINT written by the team assistant, not legal advice.
+# Each control starts as "unverified". The Compliance Lead must verify every reference against the
+# official PCI-DSS v4.0, HIPAA Security Rule and GDPR text before it is used in a report.
+S3_BLOCK_PUBLIC_ACCESS:
+  PCI-DSS: ["1.4.1"]
+  HIPAA: ["164.312(a)(1)"]
+  GDPR: ["Art. 32"]
+S3_VERSIONING_ENABLED:
+  HIPAA: ["164.312(c)(1)"]
+  GDPR: ["Art. 32"]
+S3_ENCRYPTION_ENABLED:
+  PCI-DSS: ["3.5.1"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+  GDPR: ["Art. 32"]
+S3_POLICY_NO_WILDCARD_PRINCIPAL:
+  PCI-DSS: ["7.2.1"]
+  GDPR: ["Art. 25"]
+S3_LIFECYCLE_CONFIGURED:
+  GDPR: ["Art. 5"]
+S3_CLASSIFICATION_TAG:
+  GDPR: ["Art. 5", "Art. 25"]
+KMS_ROTATION_ENABLED:
+  PCI-DSS: ["3.7.4"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+KMS_POLICY_NO_WILDCARD:
+  PCI-DSS: ["3.6.1", "7.2.1"]
+  GDPR: ["Art. 32"]
+RDS_ENCRYPTED:
+  PCI-DSS: ["3.5.1"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+  GDPR: ["Art. 32"]
+DYNAMODB_KMS_ENCRYPTION:
+  PCI-DSS: ["3.5.1"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+  GDPR: ["Art. 32"]
+EBS_ENCRYPTED:
+  PCI-DSS: ["3.5.1"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+  GDPR: ["Art. 32"]
+ACM_CERT_NOT_EXPIRING:
+  PCI-DSS: ["4.2.1"]
+  HIPAA: ["164.312(e)(1)"]
+ELB_TLS12_MIN:
+  PCI-DSS: ["4.2.1"]
+  HIPAA: ["164.312(e)(1)"]
+  GDPR: ["Art. 32"]
+ELB_NO_PLAIN_HTTP:
+  PCI-DSS: ["4.2.1"]
+  HIPAA: ["164.312(e)(1)"]
+  GDPR: ["Art. 32"]
+SECRET_ROTATION_ENABLED:
+  PCI-DSS: ["8.3.9"]
+  GDPR: ["Art. 32"]
+SSM_PARAM_SECURESTRING:
+  PCI-DSS: ["8.3.2"]
+  HIPAA: ["164.312(a)(2)(iv)"]
+ACCESS_ANALYZER_ENABLED:
+  PCI-DSS: ["7.2.1"]
+  GDPR: ["Art. 32"]
+ACCESS_ANALYZER_ACTIVE_FINDING:
+  PCI-DSS: ["7.2.1"]
+  GDPR: ["Art. 32"]
+GUARDDUTY_ENABLED:
+  PCI-DSS: ["10.4.1"]
+  HIPAA: ["164.308(a)(1)(ii)(D)"]
+  GDPR: ["Art. 32"]
+GUARDDUTY_ACTIVE_FINDING:
+  PCI-DSS: ["10.7.1"]
+  HIPAA: ["164.308(a)(6)"]
+  GDPR: ["Art. 33"]
+MACIE_ENABLED:
+  PCI-DSS: ["12.5.2"]
+  GDPR: ["Art. 30"]
+MACIE_SENSITIVE_DATA_FINDING:
+  PCI-DSS: ["3.2.1"]
+  GDPR: ["Art. 5", "Art. 32"]
+  HIPAA: ["164.502"]
+S3_POLICY_REQUIRE_TLS:
+  PCI-DSS: ["4.2.1"]
+  HIPAA: ["164.312(e)(1)"]
+  GDPR: ["Art. 32"]
+IAM_ROOT_MFA_ENABLED:
+  PCI-DSS: ["8.4.2"]
+  HIPAA: ["164.312(d)"]
+  GDPR: ["Art. 32"]

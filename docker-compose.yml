@@ -1,0 +1,34 @@
+# Backend + dashboard (UNTESTED in the build environment). Usage: cp .env.example .env ; docker compose up --build
+services:
+  backend:
+    build: .
+    environment:
+      AUDITOR_API_KEY: ${AUDITOR_API_KEY:?set AUDITOR_API_KEY in .env}
+      AUDITOR_DB: /data/auditor.db
+      AUDITOR_ALLOW_UNAUTHENTICATED: "false"
+    volumes:
+      - auditor-data:/data
+      # For real AWS scans, mount your credentials read-only and pass "profile" when starting a scan:
+      # - ~/.aws:/home/app/.aws:ro
+    ports:
+      - "127.0.0.1:8000:8000"   # only reachable from this computer
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build: .
+    command: ["python", "-m", "streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment:
+      AUDITOR_API_URL: http://backend:8000
+      AUDITOR_API_KEY: ${AUDITOR_API_KEY:?set AUDITOR_API_KEY in .env}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+
+volumes:
+  auditor-data:

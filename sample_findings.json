@@ -1,0 +1,1445 @@
+{
+ "account": "123456789012 (sandbox)",
+ "scanned_at": "2026-10-08T10:00:00Z",
+ "findings": [
+  {
+   "id": "S3_BLOCK_PUBLIC_ACCESS-bucket-504",
+   "service": "S3",
+   "resource": "bucket-504",
+   "check": "S3_BLOCK_PUBLIC_ACCESS",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "1.4"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(1)"
+    ]
+   },
+   "remediation": "Enable Block Public Access on the bucket.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_BLOCK_PUBLIC_ACCESS-bucket-174",
+   "service": "S3",
+   "resource": "bucket-174",
+   "check": "S3_BLOCK_PUBLIC_ACCESS",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "1.4"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(1)"
+    ]
+   },
+   "remediation": "Enable Block Public Access on the bucket.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_BLOCK_PUBLIC_ACCESS-bucket-196",
+   "service": "S3",
+   "resource": "bucket-196",
+   "check": "S3_BLOCK_PUBLIC_ACCESS",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "1.4"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(1)"
+    ]
+   },
+   "remediation": "Enable Block Public Access on the bucket.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_BLOCK_PUBLIC_ACCESS-bucket-159",
+   "service": "S3",
+   "resource": "bucket-159",
+   "check": "S3_BLOCK_PUBLIC_ACCESS",
+   "severity": "CRITICAL",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "1.4"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(1)"
+    ]
+   },
+   "remediation": "Enable Block Public Access on the bucket.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_BLOCK_PUBLIC_ACCESS-bucket-319",
+   "service": "S3",
+   "resource": "bucket-319",
+   "check": "S3_BLOCK_PUBLIC_ACCESS",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "1.4"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(1)"
+    ]
+   },
+   "remediation": "Enable Block Public Access on the bucket.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_VERSIONING_ENABLED-bucket-528",
+   "service": "S3",
+   "resource": "bucket-528",
+   "check": "S3_VERSIONING_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "HIPAA": [
+     "164.312(c)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable versioning.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_VERSIONING_ENABLED-bucket-192",
+   "service": "S3",
+   "resource": "bucket-192",
+   "check": "S3_VERSIONING_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "HIPAA": [
+     "164.312(c)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable versioning.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_VERSIONING_ENABLED-bucket-160",
+   "service": "S3",
+   "resource": "bucket-160",
+   "check": "S3_VERSIONING_ENABLED",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "HIPAA": [
+     "164.312(c)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable versioning.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_ENCRYPTION_ENABLED-bucket-745",
+   "service": "S3",
+   "resource": "bucket-745",
+   "check": "S3_ENCRYPTION_ENABLED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable SSE-KMS default encryption.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_ENCRYPTION_ENABLED-bucket-163",
+   "service": "S3",
+   "resource": "bucket-163",
+   "check": "S3_ENCRYPTION_ENABLED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable SSE-KMS default encryption.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_ENCRYPTION_ENABLED-bucket-506",
+   "service": "S3",
+   "resource": "bucket-506",
+   "check": "S3_ENCRYPTION_ENABLED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable SSE-KMS default encryption.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_POLICY_NO_WILDCARD_PRINCIPAL-bucket-147",
+   "service": "S3",
+   "resource": "bucket-147",
+   "check": "S3_POLICY_NO_WILDCARD_PRINCIPAL",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 25"
+    ]
+   },
+   "remediation": "Remove Principal * from the bucket policy.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_POLICY_NO_WILDCARD_PRINCIPAL-bucket-236",
+   "service": "S3",
+   "resource": "bucket-236",
+   "check": "S3_POLICY_NO_WILDCARD_PRINCIPAL",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 25"
+    ]
+   },
+   "remediation": "Remove Principal * from the bucket policy.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "S3_POLICY_NO_WILDCARD_PRINCIPAL-bucket-247",
+   "service": "S3",
+   "resource": "bucket-247",
+   "check": "S3_POLICY_NO_WILDCARD_PRINCIPAL",
+   "severity": "CRITICAL",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 25"
+    ]
+   },
+   "remediation": "Remove Principal * from the bucket policy.",
+   "evidence": {
+    "api_call": "s3.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_ROTATION_ENABLED-key-673",
+   "service": "KMS",
+   "resource": "key-673",
+   "check": "KMS_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.6"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Enable automatic key rotation.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_ROTATION_ENABLED-key-285",
+   "service": "KMS",
+   "resource": "key-285",
+   "check": "KMS_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.6"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Enable automatic key rotation.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_ROTATION_ENABLED-key-684",
+   "service": "KMS",
+   "resource": "key-684",
+   "check": "KMS_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.6"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Enable automatic key rotation.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_POLICY_NO_WILDCARD-key-660",
+   "service": "KMS",
+   "resource": "key-660",
+   "check": "KMS_POLICY_NO_WILDCARD",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Restrict key policy principals.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_POLICY_NO_WILDCARD-key-677",
+   "service": "KMS",
+   "resource": "key-677",
+   "check": "KMS_POLICY_NO_WILDCARD",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Restrict key policy principals.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_POLICY_NO_WILDCARD-key-310",
+   "service": "KMS",
+   "resource": "key-310",
+   "check": "KMS_POLICY_NO_WILDCARD",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Restrict key policy principals.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "KMS_POLICY_NO_WILDCARD-key-644",
+   "service": "KMS",
+   "resource": "key-644",
+   "check": "KMS_POLICY_NO_WILDCARD",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "7.2"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Restrict key policy principals.",
+   "evidence": {
+    "api_call": "kms.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-576",
+   "service": "RDS",
+   "resource": "db-576",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-564",
+   "service": "RDS",
+   "resource": "db-564",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-354",
+   "service": "RDS",
+   "resource": "db-354",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-815",
+   "service": "RDS",
+   "resource": "db-815",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-183",
+   "service": "RDS",
+   "resource": "db-183",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "RDS_ENCRYPTED-db-637",
+   "service": "RDS",
+   "resource": "db-637",
+   "check": "RDS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Recreate instance with encryption enabled.",
+   "evidence": {
+    "api_call": "rds.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-846",
+   "service": "DynamoDB",
+   "resource": "table-846",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-723",
+   "service": "DynamoDB",
+   "resource": "table-723",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-220",
+   "service": "DynamoDB",
+   "resource": "table-220",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-268",
+   "service": "DynamoDB",
+   "resource": "table-268",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-255",
+   "service": "DynamoDB",
+   "resource": "table-255",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "DYNAMODB_CMK_ENCRYPTION-table-531",
+   "service": "DynamoDB",
+   "resource": "table-531",
+   "check": "DYNAMODB_CMK_ENCRYPTION",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 32"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Switch to a customer-managed KMS key.",
+   "evidence": {
+    "api_call": "dynamodb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "EBS_ENCRYPTED-vol-179",
+   "service": "EBS",
+   "resource": "vol-179",
+   "check": "EBS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Encrypt the volume via snapshot copy.",
+   "evidence": {
+    "api_call": "ebs.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "EBS_ENCRYPTED-vol-686",
+   "service": "EBS",
+   "resource": "vol-686",
+   "check": "EBS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Encrypt the volume via snapshot copy.",
+   "evidence": {
+    "api_call": "ebs.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "EBS_ENCRYPTED-vol-937",
+   "service": "EBS",
+   "resource": "vol-937",
+   "check": "EBS_ENCRYPTED",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "3.5"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Encrypt the volume via snapshot copy.",
+   "evidence": {
+    "api_call": "ebs.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ACM_CERT_NOT_EXPIRING-cert-458",
+   "service": "ACM",
+   "resource": "cert-458",
+   "check": "ACM_CERT_NOT_EXPIRING",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ]
+   },
+   "remediation": "Renew or re-issue the certificate.",
+   "evidence": {
+    "api_call": "acm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ACM_CERT_NOT_EXPIRING-cert-693",
+   "service": "ACM",
+   "resource": "cert-693",
+   "check": "ACM_CERT_NOT_EXPIRING",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ]
+   },
+   "remediation": "Renew or re-issue the certificate.",
+   "evidence": {
+    "api_call": "acm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ACM_CERT_NOT_EXPIRING-cert-170",
+   "service": "ACM",
+   "resource": "cert-170",
+   "check": "ACM_CERT_NOT_EXPIRING",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ]
+   },
+   "remediation": "Renew or re-issue the certificate.",
+   "evidence": {
+    "api_call": "acm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ACM_CERT_NOT_EXPIRING-cert-376",
+   "service": "ACM",
+   "resource": "cert-376",
+   "check": "ACM_CERT_NOT_EXPIRING",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ]
+   },
+   "remediation": "Renew or re-issue the certificate.",
+   "evidence": {
+    "api_call": "acm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ACM_CERT_NOT_EXPIRING-cert-780",
+   "service": "ACM",
+   "resource": "cert-780",
+   "check": "ACM_CERT_NOT_EXPIRING",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ]
+   },
+   "remediation": "Renew or re-issue the certificate.",
+   "evidence": {
+    "api_call": "acm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ELB_TLS12_MIN-lb-818",
+   "service": "ELB",
+   "resource": "lb-818",
+   "check": "ELB_TLS12_MIN",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Use a TLS 1.2+ security policy.",
+   "evidence": {
+    "api_call": "elb.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ELB_TLS12_MIN-lb-691",
+   "service": "ELB",
+   "resource": "lb-691",
+   "check": "ELB_TLS12_MIN",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Use a TLS 1.2+ security policy.",
+   "evidence": {
+    "api_call": "elb.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "ELB_TLS12_MIN-lb-941",
+   "service": "ELB",
+   "resource": "lb-941",
+   "check": "ELB_TLS12_MIN",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "4.2"
+    ],
+    "HIPAA": [
+     "164.312(e)(1)"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Use a TLS 1.2+ security policy.",
+   "evidence": {
+    "api_call": "elb.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-495",
+   "service": "SecretsManager",
+   "resource": "secret-495",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-455",
+   "service": "SecretsManager",
+   "resource": "secret-455",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-572",
+   "service": "SecretsManager",
+   "resource": "secret-572",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-725",
+   "service": "SecretsManager",
+   "resource": "secret-725",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-160",
+   "service": "SecretsManager",
+   "resource": "secret-160",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SECRET_ROTATION_ENABLED-secret-394",
+   "service": "SecretsManager",
+   "resource": "secret-394",
+   "check": "SECRET_ROTATION_ENABLED",
+   "severity": "MEDIUM",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "GDPR": [
+     "Art. 32"
+    ]
+   },
+   "remediation": "Enable rotation on the secret.",
+   "evidence": {
+    "api_call": "secretsmanager.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SSM_PARAM_SECURESTRING-param-507",
+   "service": "SSM",
+   "resource": "param-507",
+   "check": "SSM_PARAM_SECURESTRING",
+   "severity": "LOW",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Convert parameter to SecureString.",
+   "evidence": {
+    "api_call": "ssm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SSM_PARAM_SECURESTRING-param-992",
+   "service": "SSM",
+   "resource": "param-992",
+   "check": "SSM_PARAM_SECURESTRING",
+   "severity": "LOW",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Convert parameter to SecureString.",
+   "evidence": {
+    "api_call": "ssm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SSM_PARAM_SECURESTRING-param-270",
+   "service": "SSM",
+   "resource": "param-270",
+   "check": "SSM_PARAM_SECURESTRING",
+   "severity": "LOW",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Convert parameter to SecureString.",
+   "evidence": {
+    "api_call": "ssm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "SSM_PARAM_SECURESTRING-param-662",
+   "service": "SSM",
+   "resource": "param-662",
+   "check": "SSM_PARAM_SECURESTRING",
+   "severity": "LOW",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "8.3"
+    ],
+    "HIPAA": [
+     "164.312(a)(2)(iv)"
+    ]
+   },
+   "remediation": "Convert parameter to SecureString.",
+   "evidence": {
+    "api_call": "ssm.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "MACIE_NO_SENSITIVE_PUBLIC-object-938",
+   "service": "Macie",
+   "resource": "object-938",
+   "check": "MACIE_NO_SENSITIVE_PUBLIC",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 5",
+     "Art. 32"
+    ],
+    "PCI-DSS": [
+     "3.4"
+    ],
+    "HIPAA": [
+     "164.502"
+    ]
+   },
+   "remediation": "Move or encrypt objects with sensitive data.",
+   "evidence": {
+    "api_call": "macie.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "MACIE_NO_SENSITIVE_PUBLIC-object-663",
+   "service": "Macie",
+   "resource": "object-663",
+   "check": "MACIE_NO_SENSITIVE_PUBLIC",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 5",
+     "Art. 32"
+    ],
+    "PCI-DSS": [
+     "3.4"
+    ],
+    "HIPAA": [
+     "164.502"
+    ]
+   },
+   "remediation": "Move or encrypt objects with sensitive data.",
+   "evidence": {
+    "api_call": "macie.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "MACIE_NO_SENSITIVE_PUBLIC-object-525",
+   "service": "Macie",
+   "resource": "object-525",
+   "check": "MACIE_NO_SENSITIVE_PUBLIC",
+   "severity": "CRITICAL",
+   "status": "FAIL",
+   "frameworks": {
+    "GDPR": [
+     "Art. 5",
+     "Art. 32"
+    ],
+    "PCI-DSS": [
+     "3.4"
+    ],
+    "HIPAA": [
+     "164.502"
+    ]
+   },
+   "remediation": "Move or encrypt objects with sensitive data.",
+   "evidence": {
+    "api_call": "macie.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "MACIE_NO_SENSITIVE_PUBLIC-object-799",
+   "service": "Macie",
+   "resource": "object-799",
+   "check": "MACIE_NO_SENSITIVE_PUBLIC",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 5",
+     "Art. 32"
+    ],
+    "PCI-DSS": [
+     "3.4"
+    ],
+    "HIPAA": [
+     "164.502"
+    ]
+   },
+   "remediation": "Move or encrypt objects with sensitive data.",
+   "evidence": {
+    "api_call": "macie.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "MACIE_NO_SENSITIVE_PUBLIC-object-336",
+   "service": "Macie",
+   "resource": "object-336",
+   "check": "MACIE_NO_SENSITIVE_PUBLIC",
+   "severity": "CRITICAL",
+   "status": "PASS",
+   "frameworks": {
+    "GDPR": [
+     "Art. 5",
+     "Art. 32"
+    ],
+    "PCI-DSS": [
+     "3.4"
+    ],
+    "HIPAA": [
+     "164.502"
+    ]
+   },
+   "remediation": "Move or encrypt objects with sensitive data.",
+   "evidence": {
+    "api_call": "macie.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "GUARDDUTY_NO_HIGH_FINDINGS-detector-254",
+   "service": "GuardDuty",
+   "resource": "detector-254",
+   "check": "GUARDDUTY_NO_HIGH_FINDINGS",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "10.7"
+    ],
+    "HIPAA": [
+     "164.308(a)(1)(ii)(D)"
+    ]
+   },
+   "remediation": "Investigate and resolve the finding.",
+   "evidence": {
+    "api_call": "guardduty.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "GUARDDUTY_NO_HIGH_FINDINGS-detector-338",
+   "service": "GuardDuty",
+   "resource": "detector-338",
+   "check": "GUARDDUTY_NO_HIGH_FINDINGS",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "10.7"
+    ],
+    "HIPAA": [
+     "164.308(a)(1)(ii)(D)"
+    ]
+   },
+   "remediation": "Investigate and resolve the finding.",
+   "evidence": {
+    "api_call": "guardduty.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "GUARDDUTY_NO_HIGH_FINDINGS-detector-951",
+   "service": "GuardDuty",
+   "resource": "detector-951",
+   "check": "GUARDDUTY_NO_HIGH_FINDINGS",
+   "severity": "HIGH",
+   "status": "FAIL",
+   "frameworks": {
+    "PCI-DSS": [
+     "10.7"
+    ],
+    "HIPAA": [
+     "164.308(a)(1)(ii)(D)"
+    ]
+   },
+   "remediation": "Investigate and resolve the finding.",
+   "evidence": {
+    "api_call": "guardduty.describe/get",
+    "observed": "non-compliant",
+    "region": "eu-west-1"
+   }
+  },
+  {
+   "id": "GUARDDUTY_NO_HIGH_FINDINGS-detector-369",
+   "service": "GuardDuty",
+   "resource": "detector-369",
+   "check": "GUARDDUTY_NO_HIGH_FINDINGS",
+   "severity": "HIGH",
+   "status": "PASS",
+   "frameworks": {
+    "PCI-DSS": [
+     "10.7"
+    ],
+    "HIPAA": [
+     "164.308(a)(1)(ii)(D)"
+    ]
+   },
+   "remediation": "Investigate and resolve the finding.",
+   "evidence": {
+    "api_call": "guardduty.describe/get",
+    "observed": "compliant",
+    "region": "eu-west-1"
+   }
+  }
+ ]
+}

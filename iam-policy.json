@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AuditorReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity", "iam:GetAccountSummary",
+        "s3:ListAllMyBuckets", "s3:GetBucketLocation", "s3:GetBucketPublicAccessBlock", "s3:GetBucketVersioning",
+        "s3:GetEncryptionConfiguration", "s3:GetBucketPolicy", "s3:GetLifecycleConfiguration", "s3:GetBucketTagging",
+        "kms:ListKeys", "kms:ListAliases", "kms:DescribeKey", "kms:GetKeyRotationStatus", "kms:GetKeyPolicy",
+        "rds:DescribeDBInstances", "dynamodb:ListTables", "dynamodb:DescribeTable", "ec2:DescribeVolumes",
+        "acm:ListCertificates", "acm:DescribeCertificate",
+        "elasticloadbalancing:DescribeLoadBalancers", "elasticloadbalancing:DescribeListeners",
+        "secretsmanager:ListSecrets", "ssm:DescribeParameters",
+        "access-analyzer:ListAnalyzers", "access-analyzer:ListFindingsV2",
+        "guardduty:ListDetectors", "guardduty:GetDetector", "guardduty:ListFindings", "guardduty:GetFindings",
+        "macie2:GetMacieSession", "macie2:ListFindings", "macie2:GetFindings"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
