@@ -18,7 +18,7 @@ dist/
 !.env.example
 .aws/
 *credentials*
-*secret*
+secrets.json
 
 # Databases and local scan results
 *.db
